@@ -79,7 +79,7 @@ ro.vendor.sec.radio.def_network=10,10
 ## RIL
 vendor.sec.rild.libpath=/vendor/lib64/libsec-ril.so
 ro.telephony.default_network=10,10
-ro.config.vc_call_vol_steps=10
+ro.config.vc_call_vol_steps=8
 
 # Set csc support in OMX
 # If not set or set to 0, OMX will only use BT.601 colorspace.
