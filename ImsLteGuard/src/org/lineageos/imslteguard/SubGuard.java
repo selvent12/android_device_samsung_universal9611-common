@@ -108,11 +108,25 @@ class SubGuard {
         mMmTel = ImsMmTelManager.createForSubscriptionId(subId);
     }
 
-    /** Removes a restriction that an earlier run left behind. */
+    /**
+     * Removes a restriction that an earlier run left behind.
+     *
+     * @return whether telephony stored it. It silently ignores the request until it has loaded
+     * the settings of the subscription.
+     */
     static boolean allow2g(Context context, int subId) {
         try {
-            context.getSystemService(TelephonyManager.class).createForSubscriptionId(subId)
-                    .setAllowedNetworkTypesForReason(REASON, ALL);
+            TelephonyManager tm = context.getSystemService(TelephonyManager.class)
+                    .createForSubscriptionId(subId);
+            tm.setAllowedNetworkTypesForReason(REASON, ALL);
+            // Read it back. The default before loading also has 2G, but not NR. Do not compare
+            // with ALL: LTE_CA is stored as LTE.
+            long check = TelephonyManager.NETWORK_TYPE_BITMASK_GSM
+                    | TelephonyManager.NETWORK_TYPE_BITMASK_NR;
+            if ((tm.getAllowedNetworkTypesForReason(REASON) & check) != check) {
+                Log.i(TAG, "sub " + subId + ": settings not loaded yet");
+                return false;
+            }
             Log.i(TAG, "sub " + subId + ": 2G allowed: guard is off");
             return true;
         } catch (RuntimeException e) {
