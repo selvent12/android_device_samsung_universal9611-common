@@ -340,6 +340,7 @@ PRODUCT_PACKAGES += \
     ImsStackOverlay \
     Iwlan \
     ImsLteGuard \
+    ImsModemBridge \
     QualifiedNetworksService
 
 # Audio debugging

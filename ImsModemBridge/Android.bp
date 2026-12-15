@@ -1,0 +1,22 @@
+//
+// Copyright (C) 2026 The LineageOS Project
+//
+// SPDX-License-Identifier: Apache-2.0
+//
+
+android_app {
+    name: "ImsModemBridge",
+    srcs: ["src/**/*.java"],
+    certificate: "platform",
+    platform_apis: true,
+    privileged: true,
+    system_ext_specific: true,
+    libs: [
+        "ims-common",
+        "telephony-common",
+    ],
+    static_libs: ["vendor.samsung.hardware.radio.network-V1-java"],
+    optimize: {
+        enabled: false,
+    },
+}

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2026 The LineageOS Project
+
+     SPDX-License-Identifier: Apache-2.0
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="org.lineageos.imsmodembridge"
+    android:sharedUserId="android.uid.phone">
+
+    <!-- Runs inside the phone process, where the IMS calls can be read directly. -->
+    <application
+        android:process="com.android.phone"
+        android:label="IMS modem bridge"
+        android:allowBackup="false"
+        android:defaultToDeviceProtectedStorage="true"
+        android:directBootAware="true">
+
+        <!-- Only used to get started together with the phone process. -->
+        <provider
+            android:name=".StartProvider"
+            android:authorities="org.lineageos.imsmodembridge"
+            android:exported="false"
+            android:singleUser="true" />
+    </application>
+</manifest>
