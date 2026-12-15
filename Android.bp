@@ -6,6 +6,7 @@
 
 soong_namespace {
     imports: [
+        "hardware/samsung",
         "vendor/samsung/universal9611-common",
     ],
 }
