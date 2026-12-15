@@ -108,6 +108,19 @@ class SubGuard {
         mMmTel = ImsMmTelManager.createForSubscriptionId(subId);
     }
 
+    /** Removes a restriction that an earlier run left behind. */
+    static boolean allow2g(Context context, int subId) {
+        try {
+            context.getSystemService(TelephonyManager.class).createForSubscriptionId(subId)
+                    .setAllowedNetworkTypesForReason(REASON, ALL);
+            Log.i(TAG, "sub " + subId + ": 2G allowed: guard is off");
+            return true;
+        } catch (RuntimeException e) {
+            Log.w(TAG, "sub " + subId + ": cannot allow 2G yet", e);
+            return false;
+        }
+    }
+
     void start() {
         // Fail safe: whatever was stored before (crash, reboot), start with 2G
         // allowed and only restrict again once IMS voice is confirmed on LTE.
