@@ -9,7 +9,7 @@ vendor/lib/libaudio_soundtrigger.so
 vendor/lib/libfloatingfeature.so
 vendor/lib/libprofileparamstorage.so
 vendor/lib/librecordalive.so
-vendor/lib/libsamsungDiamondVoice.so
+vendor/lib/libsamsungDiamondVoice.so|680ee9ac7ca70daa131d8bf53f730d718d853634
 vendor/lib/libSamsungPostProcessConvertor.so
 vendor/lib/libsecaudiocoreutils.so
 vendor/lib/libsecaudioinfo.so
